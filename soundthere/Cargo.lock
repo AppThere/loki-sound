@@ -209,6 +209,14 @@ dependencies = [
 ]
 
 [[package]]
+name = "craft-loki-ffi"
+version = "0.1.0"
+source = "git+https://github.com/AppThere/craft-libs?rev=d0d896094007b08959353253c9933b4bc886fbca#d0d896094007b08959353253c9933b4bc886fbca"
+dependencies = [
+ "serde_json",
+]
+
+[[package]]
 name = "craft-mcp-server"
 version = "0.1.0"
 source = "git+https://github.com/storytold/craft-libs?rev=8fa4db64a9bb943520259ea95331a303ba788f21#8fa4db64a9bb943520259ea95331a303ba788f21"
@@ -523,6 +531,7 @@ checksum = "f9f8bd3e56ce4dfc153cf470fffbfa98c7620958b312ca5c3a4b8d5181fd13c6"
 name = "loki-ffi"
 version = "0.1.0"
 dependencies = [
+ "craft-loki-ffi",
  "serde_json",
  "soundcraft-automation",
  "soundcraft-engine",
