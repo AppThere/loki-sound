@@ -12,8 +12,8 @@ crate-type = ["staticlib", "cdylib", "rlib"]
 soundcraft-automation = { path = "../../crates/automation" }
 soundcraft-engine = { path = "../../crates/engine" }
 serde_json = "1"
-# Until storytold/craft-libs has it, from the AppThere fork of craft-libs (its branch loki-ffi-154).
-craft-loki-ffi = { git = "https://github.com/AppThere/craft-libs", rev = "d0d896094007b08959353253c9933b4bc886fbca" }
+# The AppThere fork of craft-libs, at the commit that merged the crate (AppThere/craft-libs#1).
+craft-loki-ffi = { git = "https://github.com/AppThere/craft-libs", rev = "8f7e15874f672975b0e07745f6d770ca40c222b8" }
 
 [lints.clippy]
 unwrap_used = "deny"

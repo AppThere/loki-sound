@@ -211,7 +211,7 @@ dependencies = [
 [[package]]
 name = "craft-loki-ffi"
 version = "0.1.0"
-source = "git+https://github.com/AppThere/craft-libs?rev=d0d896094007b08959353253c9933b4bc886fbca#d0d896094007b08959353253c9933b4bc886fbca"
+source = "git+https://github.com/AppThere/craft-libs?rev=8f7e15874f672975b0e07745f6d770ca40c222b8#8f7e15874f672975b0e07745f6d770ca40c222b8"
 dependencies = [
  "serde_json",
 ]
