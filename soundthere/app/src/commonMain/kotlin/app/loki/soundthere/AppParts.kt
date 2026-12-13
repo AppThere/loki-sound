@@ -27,11 +27,11 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import app.loki.kit.ChoiceChip
-import app.loki.kit.DockPanel
-import app.loki.kit.EngineClient
-import app.loki.kit.NumberChip
-import app.loki.kit.RailTool
+import com.appthere.loki.kit.ChoiceChip
+import com.appthere.loki.kit.DockPanel
+import com.appthere.loki.kit.EngineClient
+import com.appthere.loki.kit.NumberChip
+import com.appthere.loki.kit.RailTool
 import com.composables.icons.lucide.Circle
 import com.composables.icons.lucide.Lucide
 import com.composables.icons.lucide.MapPin
@@ -127,17 +127,17 @@ fun OptionsBar(tool: String, tools: List<RailTool>, state: JsonElement?, run: (S
 fun ToolFooter(state: JsonElement?, run: (String, JsonObject) -> Unit) {}
 
 // Opening and saving a session, and importing audio, are the desktop's file dialogs; the engine takes paths.
-val APP_ACTIONS: List<app.loki.kit.RibbonItem> = listOf(
-    app.loki.kit.RibbonItem("app.open", "Open Session…", ""),
-    app.loki.kit.RibbonItem("app.importAudio", "Import Audio…", ""),
-    app.loki.kit.RibbonItem("app.save", "Save", ""),
-    app.loki.kit.RibbonItem("app.saveAs", "Save As…", ""),
+val APP_ACTIONS: List<com.appthere.loki.kit.RibbonItem> = listOf(
+    com.appthere.loki.kit.RibbonItem("app.open", "Open Session…", ""),
+    com.appthere.loki.kit.RibbonItem("app.importAudio", "Import Audio…", ""),
+    com.appthere.loki.kit.RibbonItem("app.save", "Save", ""),
+    com.appthere.loki.kit.RibbonItem("app.saveAs", "Save As…", ""),
 )
 val APP_ACTION_IDS: Set<String> = APP_ACTIONS.map { it.id }.toSet()
 
-fun withAppActions(tabs: List<app.loki.kit.RibbonTab>): List<app.loki.kit.RibbonTab> = app.loki.kit.addToFileMenu(tabs, APP_ACTIONS)
+fun withAppActions(tabs: List<com.appthere.loki.kit.RibbonTab>): List<com.appthere.loki.kit.RibbonTab> = com.appthere.loki.kit.addToFileMenu(tabs, APP_ACTIONS)
 
-suspend fun appAction(id: String, state: JsonElement?, io: app.loki.kit.FileIo) {
+suspend fun appAction(id: String, state: JsonElement?, io: com.appthere.loki.kit.FileIo) {
     val d = docOf(state)
     fun cmd(command: String, params: JsonObject) = buildJsonObject { put("command", command); put("params", params) }
     suspend fun saveTo(p: String, command: String) {
@@ -177,9 +177,9 @@ private fun TracksPanel(state: JsonElement?, run: (String, JsonObject) -> Unit, 
             Column(Modifier.fillMaxWidth().clickable { exec(run, "edit.select", buildJsonObject { put("tracks", ids(id)) }) }.padding(horizontal = 12.dp, vertical = 6.dp)) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Text(t.str("name") ?: "Track", Modifier.weight(1f), maxLines = 1, fontWeight = if (id in selected) FontWeight.Bold else FontWeight.Normal)
-                    app.loki.kit.ToggleChip("M", t.bool("mute") == true) { exec(run, "mix.mute", buildJsonObject { put("tracks", ids(id)); put("value", it) }) }
-                    Row(Modifier.padding(start = 4.dp)) { app.loki.kit.ToggleChip("S", t.bool("solo") == true) { exec(run, "mix.solo", buildJsonObject { put("tracks", ids(id)); put("value", it) }) } }
-                    Row(Modifier.padding(start = 4.dp)) { app.loki.kit.ToggleChip("R", t.bool("record_arm") == true) { exec(run, "mix.record_arm", buildJsonObject { put("tracks", ids(id)); put("value", it) }) } }
+                    com.appthere.loki.kit.ToggleChip("M", t.bool("mute") == true) { exec(run, "mix.mute", buildJsonObject { put("tracks", ids(id)); put("value", it) }) }
+                    Row(Modifier.padding(start = 4.dp)) { com.appthere.loki.kit.ToggleChip("S", t.bool("solo") == true) { exec(run, "mix.solo", buildJsonObject { put("tracks", ids(id)); put("value", it) }) } }
+                    Row(Modifier.padding(start = 4.dp)) { com.appthere.loki.kit.ToggleChip("R", t.bool("record_arm") == true) { exec(run, "mix.record_arm", buildJsonObject { put("tracks", ids(id)); put("value", it) }) } }
                 }
                 Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     NumberChip("Volume", t.num("volume_db"), -144.0, 12.0, { exec(run, "mix.volume", buildJsonObject { put("tracks", ids(id)); put("db", it) }) }, unit = " dB", step = 0.5, decimals = 1)
