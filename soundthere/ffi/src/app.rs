@@ -5,9 +5,9 @@ use serde_json::{Value, json};
 use soundcraft_automation::{Backend, Headless};
 use soundcraft_engine::Engine;
 
-use crate::Rendered;
+use craft_loki_ffi::{LokiApp, Rendered};
 
-pub(crate) struct Inner {
+pub struct Inner {
     h: Headless,
 }
 
@@ -52,4 +52,26 @@ pub(crate) fn surface(_inner: &mut Inner) -> Value {
 
 pub(crate) fn render(_inner: &mut Inner, _page: u32, _scale: f32, _max_pixels: u64) -> Option<Rendered> {
     None
+}
+
+impl LokiApp for Inner {
+    fn new_session() -> Self {
+        new()
+    }
+
+    fn call(&mut self, method: &str, params: Value) -> Result<Value, String> {
+        call(self, method, params)
+    }
+
+    fn surface(&mut self) -> Value {
+        surface(self)
+    }
+
+    fn ui_requests(&mut self) -> Value {
+        ui_requests(self)
+    }
+
+    fn render(&mut self, page: u32, scale: f32, max_pixels: u64) -> Option<Rendered> {
+        render(self, page, scale, max_pixels)
+    }
 }
