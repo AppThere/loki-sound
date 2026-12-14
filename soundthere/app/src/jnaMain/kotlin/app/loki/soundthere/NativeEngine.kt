@@ -1,6 +1,6 @@
 package app.loki.soundthere
 
-import app.loki.kit.EngineTransport
+import com.appthere.loki.kit.EngineTransport
 import com.sun.jna.Library
 import com.sun.jna.Native
 import com.sun.jna.Pointer
