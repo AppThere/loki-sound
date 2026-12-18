@@ -91,6 +91,8 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge(statusBarStyle = SystemBarStyle.light(Color.TRANSPARENT, Color.TRANSPARENT))
+        // Before the engine first plays: the sound output needs the app's context.
+        EngineAudio.attachTo(this)
         val native = engine
         setContent {
             if (native != null) {

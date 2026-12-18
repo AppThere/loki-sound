@@ -18,12 +18,23 @@ and [`egui2compose`](https://github.com/AppThere/loki-text/blob/main/loki-text/d
 * **Every engine command is reachable**: the menu bar, the all-commands list and a generated form for each
   command's parameters, from the engine's own command list. A test fails if one has no way to it.
 * **The surface** is nothing the engine renders: it has no picture of the arrangement, so the app draws it from `session.inspect` (`Arrangement.kt`): the tracks, their clips, the markers, the selection and the playhead.
+* **It plays the session**: the engine plays it itself, through SoundCraft's own player
+  (`soundcraft-playback`: the mix engine on cpal's audio thread), when the transport commands run
+  (`ffi/src/transport.rs`). The sound never crosses the C ABI; the app reads the playhead once a frame with
+  `loki.transport` (`Playback.kt`), so the arrangement and the clock follow it. With no output device the
+  engine plays silently and the status line says so.
 * **The window**: the Tracks panel (mute, solo, record arm and volume for each track), the Clip List and the Markers; the transport and the new-track and marker buttons on the options bar; File › Open Session…, Import Audio…, Save.
 * **Phone, tablet and desktop** layouts from one code base; menus open as a sheet on a phone or tablet.
 
 ## What it does not do yet
 
-**It does not play or record sound**: the headless session has no audio engine, so the transport moves nothing and the playhead stays where it is put. Clips are blocks with their names; no waveforms are drawn. No clip dragging or trimming on the arrangement yet.
+**It does not record**: Record says so. There are no meters, no choice of audio device (the system's default
+output is used) and no MIDI devices. The arrangement does not scroll to follow the playhead. Clips are blocks with
+their names; no waveforms are drawn. No clip dragging or trimming on the arrangement yet.
+
+**Android:** cpal's AAudio host needs the app's `Context` to open an output stream, and an app that loads the engine
+through JNA never gives it one, so the activity hands it over (`EngineAudio.kt`, `ffi/src/android.rs`). That path
+compiles for arm64 but has not yet been run on a device.
 
 ## Layout
 

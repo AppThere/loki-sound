@@ -15,6 +15,9 @@
 //! * `loki.commandState`: `{"disabled": {id: reason}, "on": []}`, from the engine's own enabled checks.
 //! * `loki.uiRequests`: what commands asked the front end to do since the last call; reading clears.
 //! * `loki.surface`: `{"kind", "pages", "current"}`: what [`loki_render_page`] draws.
+//! * `loki.transport`: `{"playing", "position", "seconds", "rate", "device", "silent", "trouble", …}`:
+//!   the playhead while the engine plays the session. Play, Stop and Locate are the engine's own
+//!   `transport.*` commands, through `engine.execute`; the sound never crosses this interface.
 //!
 //! What is the app's own is in `app.rs`. The functions themselves, the same for every Craft engine,
 //! come from `craft-loki-ffi` in craft-libs, through `export_c_abi!`; its pointer handling is the one
@@ -24,7 +27,10 @@
 //! arguments are errors, not UB.
 #![deny(clippy::unwrap_used, clippy::expect_used, clippy::panic, clippy::unimplemented, clippy::todo, clippy::unreachable)]
 
+#[cfg(target_os = "android")]
+mod android;
 mod app;
+mod transport;
 
 craft_loki_ffi::export_c_abi!(app::Inner);
 

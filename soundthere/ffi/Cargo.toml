@@ -11,9 +11,20 @@ crate-type = ["staticlib", "cdylib", "rlib"]
 [dependencies]
 soundcraft-automation = { path = "../../crates/automation" }
 soundcraft-engine = { path = "../../crates/engine" }
+# Sound: the engine's own player (cpal: ALSA/Pulse/JACK, Core Audio, WASAPI, AAudio on Android).
+soundcraft-playback = { path = "../../crates/playback" }
+soundcraft-mix = { path = "../../crates/mix" }
+soundcraft-time = { path = "../../crates/time" }
 serde_json = "1"
 # The AppThere fork of craft-libs, at the commit that merged the crate (AppThere/craft-libs#1).
 craft-loki-ffi = { git = "https://github.com/AppThere/craft-libs", rev = "8f7e15874f672975b0e07745f6d770ca40c222b8" }
+
+# cpal's AAudio host reads the Android context (a JavaVM and an android.content.Context) to open an
+# output stream. The app loads this library through JNA, so nothing sets that context unless the
+# activity hands it over (`android.rs`).
+[target.'cfg(target_os = "android")'.dependencies]
+ndk-context = "0.1"
+jni-sys = "0.4"
 
 [lints.clippy]
 unwrap_used = "deny"
