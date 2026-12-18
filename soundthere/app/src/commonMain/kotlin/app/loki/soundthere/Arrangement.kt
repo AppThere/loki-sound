@@ -42,7 +42,8 @@ private const val RULER_DP = 28f
 /**
  * The arrangement: a ruler with the markers, a lane for each track with its clips, the selection
  * and the playhead. Two fingers or Ctrl and the wheel zoom the time axis, a drag or the wheel
- * scrolls it, a tap selects a clip, or a track where there is none.
+ * scrolls it, a tap selects a clip, or a track where there is none. While the engine plays, the
+ * playhead follows it ([FollowPlayback]).
  */
 @Composable
 fun Arrangement(modifier: Modifier) {
@@ -55,7 +56,8 @@ fun Arrangement(modifier: Modifier) {
     val selection = d.obj()?.get("selection")
     val selClips = selection.obj()?.get("clips").arr().mapNotNull { (it as? JsonPrimitive)?.content?.toLongOrNull() }.toSet()
     val selTracks = selection.obj()?.get("tracks").arr().mapNotNull { (it as? JsonPrimitive)?.content?.toLongOrNull() }.toSet()
-    val playhead = d.obj()?.get("transport").long("position") ?: 0L
+    FollowPlayback(ws)
+    val playhead = playheadOf(ws?.state)
     var secondsPerPx by remember { mutableFloatStateOf(0f) }
     var scrollSec by remember { mutableFloatStateOf(0f) }
     val measurer = rememberTextMeasurer()
