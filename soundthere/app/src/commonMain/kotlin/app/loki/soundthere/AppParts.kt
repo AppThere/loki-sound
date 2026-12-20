@@ -35,6 +35,7 @@ import com.appthere.loki.kit.RailTool
 import com.composables.icons.lucide.Circle
 import com.composables.icons.lucide.Lucide
 import com.composables.icons.lucide.MapPin
+import com.composables.icons.lucide.Pause
 import com.composables.icons.lucide.Play
 import com.composables.icons.lucide.Plus
 import com.composables.icons.lucide.SkipBack
@@ -91,7 +92,7 @@ fun statusSegments(state: JsonElement?): List<String> {
     val tempo = d.obj()?.get("tempo").arr().firstOrNull().num("bpm")
     val meter = d.obj()?.get("meter").arr().firstOrNull()
     return listOfNotNull(
-        clock(d.obj()?.get("transport").long("position") ?: 0, rate),
+        clock(playheadOf(state), rate),
         tempo?.let { "${it.toInt()} bpm" },
         meter?.let { "${it.long("numerator")}/${it.long("denominator")}" },
         d.num("sample_rate")?.let { "${(it / 1000)} kHz" },
@@ -114,10 +115,11 @@ fun OptionsBar(tool: String, tools: List<RailTool>, state: JsonElement?, run: (S
     val d = docOf(state)
     Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(horizontal = 8.dp), horizontalArrangement = Arrangement.spacedBy(4.dp), verticalAlignment = Alignment.CenterVertically) {
         IconButton({ exec(run, "transport.locate", buildJsonObject { put("at", 0) }) }, Modifier.size(36.dp)) { Icon(Lucide.SkipBack, "Back to the start", Modifier.size(18.dp)) }
-        IconButton({ exec(run, "transport.toggle") }, Modifier.size(36.dp)) { Icon(Lucide.Play, "Play", Modifier.size(18.dp)) }
+        val playing = d.obj()?.get("transport").bool("playing") == true
+        IconButton({ exec(run, "transport.toggle") }, Modifier.size(36.dp)) { Icon(if (playing) Lucide.Pause else Lucide.Play, if (playing) "Pause" else "Play", Modifier.size(18.dp)) }
         IconButton({ exec(run, "transport.stop") }, Modifier.size(36.dp)) { Icon(Lucide.Square, "Stop", Modifier.size(18.dp)) }
         IconButton({ exec(run, "transport.record") }, Modifier.size(36.dp)) { Icon(Lucide.Circle, "Record", Modifier.size(18.dp)) }
-        Text(clock(d.obj()?.get("transport").long("position") ?: 0, d.num("sample_rate") ?: 48000.0), style = MaterialTheme.typography.titleMedium, modifier = Modifier.padding(horizontal = 8.dp))
+        Text(clock(playheadOf(state), d.num("sample_rate") ?: 48000.0), style = MaterialTheme.typography.titleMedium, modifier = Modifier.padding(horizontal = 8.dp))
         IconButton({ exec(run, "track.new", buildJsonObject { put("kind", "audio"); put("format", "stereo") }) }, Modifier.size(36.dp)) { Icon(Lucide.Plus, "New audio track", Modifier.size(18.dp)) }
         IconButton({ exec(run, "markers.add") }, Modifier.size(36.dp)) { Icon(Lucide.MapPin, "Add a marker", Modifier.size(18.dp)) }
     }
